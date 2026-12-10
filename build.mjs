@@ -54,7 +54,21 @@ await cp("video", `${OUT}/video`, { recursive: true });
 
 const cache = new Map();
 let total = 0;
+// Se a imagem sumir do WordPress (ou o WP devolver uma página HTML), usa a versão já publicada no site.
+const LIVE = "https://gmqueimados.institutosouto.com.br/";
+async function fallback(dest, o) {
+  const files = [dest, ...(o.extra || []).map(ew => dest.replace(/\.webp$/, `-${ew}.webp`))];
+  for (const f of files) {
+    const b = await get(LIVE + f);
+    await mkdir(dirname(`${OUT}/${f}`), { recursive: true });
+    await writeFile(`${OUT}/${f}`, b); total += b.length;
+  }
+  console.warn(`Aviso: ${dest} veio do site publicado (origem no WordPress indisponível)`);
+}
 await Promise.all(IMGS.map(async ([src, dest, w, o]) => {
+ try { await processa(src, dest, w, o); } catch (e) { await fallback(dest, o); }
+}));
+async function processa(src, dest, w, o) {
   if (!cache.has(src)) cache.set(src, get(src));
   let img = sharp(await cache.get(src));
   if (o.crop) img = img.extract(o.crop);
@@ -70,7 +84,7 @@ await Promise.all(IMGS.map(async ([src, dest, w, o]) => {
   await mkdir(dirname(`${OUT}/${dest}`), { recursive: true });
   await writeFile(`${OUT}/${dest}`, buf);
   total += buf.length;
-}));
+}
 
 // ---- fontes do Google servidas localmente (pasta fonts/), sem bloquear a renderização ----
 const FONT_CSS = "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@700&display=swap";
