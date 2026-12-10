@@ -10,8 +10,6 @@ const WX = "https://institutosouto.com.br/wp-content/webp-express/webp-images/up
 
 // [origem, destino, largura, opções]
 const IMGS = [
-  [UP + "2026/06/ChatGPT-Image-Jun-5-2026-08_39_12-AM.webp", "img/hero-desktop.webp", 1915, { q: 70 }],
-  [UP + "2026/06/screencapture-institutosouto-br-opm-pmrj-2026-06-05-08_20_34.webp", "img/hero-mobile.webp", 720, { q: 70, crop: { left: 0, top: 0, width: 978, height: 1027 } }],
   [UP + "2026/09/ChatGPT-Image-Sep-3-2026-05_25_05-PM.png", "img/logo-gm-q.webp", 194, { q: 74, crop: { left: 134, top: 14, width: 985, height: 1221 }, extra: [97] }],
   [UP + "2026/09/ChatGPT-Image-Sep-3-2026-05_25_05-PM.png", "img/brasao.webp", 48, { q: 80, crop: { left: 134, top: 14, width: 985, height: 1221 }, square: true }],
   [UP + "2026/09/ChatGPT-Image-Sep-3-2026-05_25_05-PM.png", "img/favicon.png", 64, { png: true, crop: { left: 134, top: 14, width: 985, height: 1221 }, square: true }],

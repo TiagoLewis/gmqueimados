@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#090909">
 <link rel="dns-prefetch" href="https://data.hub.la">
 <!--FONTS-->
-<link rel="preload" as="image" href="img/hero-desktop.webp" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width:900px)" fetchpriority="high">
-<link rel="preconnect" href="https://institutosouto.com.br">
+<link rel="preload" as="image" href="img/hero-angra-desktop.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-angra-mobile.webp" media="(max-width:900px)" fetchpriority="high">
+<link rel="preconnect" href="https://siteoficial.institutosouto.com.br">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
@@ -90,9 +90,9 @@ h1 .g,h2 .g{font-weight:800}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:min(880px,calc(100svh - 40px));display:flex;align-items:center;overflow:hidden;background:var(--bg);isolation:isolate}
-.hero-img{position:absolute;inset:0 0 0 auto;width:min(66%,1240px);z-index:-2}
+.hero-img{position:absolute;inset:0;z-index:-2}
 .hero-img picture{display:block;width:100%;height:100%}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:60% 0%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%)}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:78% 22%}
 .hero-img .gcm-logo{position:absolute;width:150px;height:150px;object-fit:cover;clip-path:circle(47% at 50% 50%);right:5%;top:12%;left:auto;opacity:0;filter:drop-shadow(0 10px 22px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(225,29,54,.25));transition:opacity .6s;z-index:2}
 .hero-img .gcm-logo.on{opacity:1;animation:logoBob 5s ease-in-out infinite}
 @keyframes logoBob{50%{translate:0 -10px}}
@@ -583,7 +583,7 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
   .hero-img{position:relative;inset:auto;width:100%;height:auto}
   .hero-img .gcm-logo{width:86px;height:86px;right:16px;top:16px;aspect-ratio:auto;-webkit-mask-image:none;mask-image:none}
   .hero-img picture{height:auto}
-  .hero-img img{height:auto;aspect-ratio:1/1.05;object-position:50% 0%;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
+  .hero-img img{height:auto;aspect-ratio:1/1.05;object-position:50% 20%;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
   .hero{flex-direction:column;align-items:stretch}
   .hero .wrap{margin-top:-120px;padding-top:0;padding-bottom:50px}
   .hero::before{display:none}
@@ -655,20 +655,12 @@ details p{padding:0 22px 20px;color:var(--pmut);font-size:15px}
 .offer{background:var(--paper) url("img/bg-oferta.webp") center top/cover no-repeat}
 .price{background-image:url("img/bg-preco.webp");background-size:cover;background-position:center}
 .btn{color:#121212}
-@media (max-width:900px){.hero-img{width:100%}.hero-img img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}}
 @media (max-width:600px){.pblack{max-width:100%;font-size:11.5px;letter-spacing:.08em;padding:8px 12px;gap:8px;white-space:normal;text-align:center}.pblack i{flex:none}}
 @media (min-width:901px) and (max-width:1180px){.hero-txt{max-width:50%}}
 .rock img{display:block;border:0}
-@media (min-width:1401px){
-  .hero-img{right:calc((100vw - 1400px)/2);width:min(62%,1100px)}
-  .hero-img img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 28%,#000 82%,transparent 100%)}
-}
 main>section,main>.mwrap,footer.foot{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 @media (min-width:901px){
   .hero{min-height:45.4vw;align-items:center}
-  .hero-img{inset:auto 0;top:50%;transform:translateY(-50%);right:auto;width:100%;height:auto}
-  .hero-img picture{height:auto}
-  .hero-img img{height:auto;object-fit:fill;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 86%,transparent 100%)}
   .hero .wrap{padding-top:40px;padding-bottom:44px}
   .hero p.sub{font-size:16px;line-height:1.55;margin-bottom:24px}
   .hero .hchips{margin-bottom:18px}
@@ -754,7 +746,7 @@ addEventListener('load',function(){setTimeout(go,9000)});})();
 <!-- ================= HERO ================= -->
 <header class="hero" id="hero">
   <div class="siren b"></div><div class="siren r"></div>
-  <div class="hero-img" id="heroImg"><picture><source media="(max-width:900px)" srcset="img/hero-mobile.webp" width="720" height="756"><img src="img/hero-desktop.webp" alt="Prof. Ismael Souto, Guarda Municipal de Queimados" width="1915" height="869" fetchpriority="high" decoding="async"></picture></div>
+  <div class="hero-img" id="heroImg"><picture><source media="(max-width:900px)" srcset="img/hero-angra-mobile.webp" width="600" height="618"><img src="img/hero-angra-desktop.webp" alt="Prof. Ismael Souto, Guarda Municipal de Queimados" width="1920" height="849" fetchpriority="high" decoding="async"></picture></div>
 
   <div class="wrap">
     <div class="hero-txt">
@@ -1346,14 +1338,16 @@ $$('a[href*="pay.hub.la"]').forEach(a=>a.addEventListener('click',()=>px('Initia
 $$('.js-wa').forEach(a=>a.addEventListener('click',()=>px('Contact')));
 
 /* ===== DEPOIMENTOS EM VIDEO (hospedados no site oficial do Instituto Souto) ===== */
-const DEP="https://institutosouto.com.br/wp-content/uploads/2025/11/";
-const DEP_P="https://institutosouto.com.br/wp-content/webp-express/webp-images/uploads/2025/11/";
+/* depoimentos em video dos guardas (hospedados no site oficial do Instituto Souto, os mesmos da pagina da GCM Angra) */
+const DEP_BASE="https://siteoficial.institutosouto.com.br";
 const DEPOIMENTOS=[
-  {n:1,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback.mp4",p:"img/depo/143043.webp"},
-  {n:2,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-1.mp4",p:"img/depo/143141.webp"},
-  {n:3,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-2.mp4",p:"img/depo/143214.webp"},
-  {n:4,t:"Aprovado",c:"Instituto Souto",v:DEP+"videoplayback-3.mp4",p:"img/depo/143244.webp"}
-];
+  {n:1,t:"Aprovado",c:"GM Duque de Caxias"},
+  {n:2,t:"Aprovada",c:"GM Duque de Caxias"},
+  {n:3,t:"Aprovado",c:"Instituto Souto"},
+  {n:4,t:"Aprovado",c:"Instituto Souto"},
+  {n:5,t:"Aprovada",c:"Instituto Souto"},
+  {n:6,t:"Aprovado",c:"Instituto Souto"}
+].map(d=>({...d,v:`${DEP_BASE}/video/dep${d.n}.mp4`,p:`${DEP_BASE}/img/dep${d.n}-poster.webp`}));
 (()=>{ const box=$("#depos");
   box.innerHTML=DEPOIMENTOS.map((d,i)=>`<div class="depo" data-n="${d.n}" tabindex="0" role="button" aria-label="Ouvir depoimento: ${d.t} ${d.c}">
     <video playsinline preload="none" data-poster="${d.p}" data-src="${d.v}"></video>
